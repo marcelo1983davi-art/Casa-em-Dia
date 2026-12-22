@@ -6,7 +6,7 @@ class T(unittest.TestCase):
    self.assertTrue((B/f).exists(),f)
  def test_version(self):
   for f in ["index.html","js/app.js","sw.js","version.json","changelog.md"]:
-   self.assertIn("0.1.0",(B/f).read_text(),f)
+   self.assertIn("1.0.0",(B/f).read_text(),f)
  def test_household_only(self):
   s=(B/"supabase/schema.sql").read_text()
   self.assertIn("marcelo1983davi@gmail.com",s);self.assertNotIn("juliana.rpfreitas82@gmail.com",s);self.assertIn("row level security",s)

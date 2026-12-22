@@ -1,7 +1,7 @@
-/* Casa em Dia v0.1.0 — Etapa 1 local
+/* Casa em Dia v1.0.0 — Etapa 1 local
    Somente Marcelo tem acesso neste primeiro momento.
    Sem Supabase configurado: modo demonstração, dados só neste aparelho. */
-const APP_VERSION="0.1.0";
+const APP_VERSION="1.0.0";
 const $=s=>document.querySelector(s);
 const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 let sb=null,user=null,txs=[];
