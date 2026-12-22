@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Casa em Dia</title><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="css/styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script><script src="js/config.js" defer></script><script src="js/app.js" defer></script></head>
+<body><header><h1>🏠 Casa em Dia</h1><span>v<span data-app-version>0.1.0</span> · <span id="net-status">online</span></span></header>
+<main>
+<section id="auth-view" class="card"><h2>Entrar</h2><p>Controle financeiro da casa do Marcelo.</p>
+<form id="login-form"><label>E-mail<input id="login-email" type="email" required></label><label>Senha<input id="login-password" type="password" required></label><button class="btn primary">Entrar</button></form>
+<h3>Criar conta</h3><form id="signup-form"><label>Nome<input id="signup-name" required></label><label>E-mail<input id="signup-email" type="email" required></label><label>Senha<input id="signup-password" type="password" minlength="6" required></label><button class="btn">Criar conta</button></form>
+<p><a href="privacidade.html">Privacidade</a> · <a href="excluir-conta.html">Excluir conta</a></p></section>
+<section id="app-view" hidden>
+<div class="row"><strong id="user-name"></strong><button id="logout" class="btn small">Sair</button></div>
+<div class="card"><label>Mês<input id="month" type="month"></label>
+<div class="grid"><div>Entrou<strong id="sum-in" class="green">R$ 0,00</strong></div><div>Saiu<strong id="sum-out" class="red">R$ 0,00</strong></div><div>Sobrou<strong id="sum-left">R$ 0,00</strong></div></div></div>
+<div class="card"><h2>Lançar</h2><form id="tx-form">
+<label>Tipo<select id="tx-kind"><option value="in">Entrada</option><option value="out">Saída</option></select></label>
+<label>Quem<select id="tx-who"><option>Marcelo</option><option>Juliana</option><option>Casa</option></select></label>
+<label>Categoria<select id="tx-cat"><option>Salário</option><option>Outros ganhos</option><option>Moradia</option><option>Mercado</option><option>Contas</option><option>Carro</option><option>Cartão</option><option>Saúde</option><option>Lazer</option><option>Outros</option></select></label>
+<label>Descrição<input id="tx-desc" placeholder="Ex.: salário, aluguel, mercado"></label>
+<label>Valor (R$)<input id="tx-amount" type="number" step="0.01" min="0.01" required></label>
+<label>Data<input id="tx-date" type="date" required></label>
+<label class="check"><input id="tx-fixed" type="checkbox"> Conta fixa, repete todo mês</label>
+<button class="btn primary">Salvar lançamento</button></form></div>
+<div class="card"><h2>Lançamentos do mês</h2><ul id="tx-list"></ul></div>
+<div class="card"><h2>Contas fixas</h2><ul id="fixed-list"></ul></div>
+</section></main><div id="toast" hidden></div></body></html>
