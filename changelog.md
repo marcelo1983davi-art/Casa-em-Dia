@@ -1,3 +1,6 @@
+## 1.1.2 — 2026-12-23
+- Remove a caixa Instalar o aplicativo da tela a pedido do Marcelo.
+
 ## 1.1.1 — 2026-12-23
 - Offline: restaura sessão e lançamentos guardados no aparelho quando sem internet.
 

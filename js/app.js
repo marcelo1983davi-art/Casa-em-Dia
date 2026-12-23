@@ -1,7 +1,7 @@
-/* Casa em Dia v1.1.1 — Etapa 1 local
+/* Casa em Dia v1.1.2 — Etapa 1 local
    Somente Marcelo tem acesso neste primeiro momento.
    Sem Supabase configurado: modo demonstração, dados só neste aparelho. */
-const APP_VERSION="1.1.1";
+const APP_VERSION="1.1.2";
 const $=s=>document.querySelector(s);
 const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 let sb=null,user=null,txs=[];
@@ -71,9 +71,3 @@ async function checkVersion(){try{const r=await fetch("version.json",{cache:"no-
   if(sessionStorage.getItem("updated-to")!==v.version){sessionStorage.setItem("updated-to",v.version);setTimeout(()=>location.reload(),2500)}}}catch{}}
 document.addEventListener("DOMContentLoaded",()=>init().catch(showError));
 
-/* Instalação PWA */
-let deferredInstall=null;
-window.addEventListener("beforeinstallprompt",(e)=>{e.preventDefault();deferredInstall=e;showInstall();});
-function showInstall(){const box=document.querySelector("#install-box");if(!box)return;if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)return;box.classList.remove("hidden");const hint=document.querySelector("#install-hint");if(/iphone|ipad/i.test(navigator.userAgent))hint.textContent="No iPhone: Compartilhar → Adicionar à Tela de Início.";else if(!deferredInstall)hint.textContent="Se o botão não abrir, usa o menu ⋮ do Chrome → Instalar aplicativo.";}
-document.querySelector("#install-btn")?.addEventListener("click",async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;}else showInstall();});
-window.addEventListener("load",showInstall);
