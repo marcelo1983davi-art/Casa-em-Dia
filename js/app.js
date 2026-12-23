@@ -1,7 +1,7 @@
-/* Casa em Dia v1.1.0 — Etapa 1 local
+/* Casa em Dia v1.1.1 — Etapa 1 local
    Somente Marcelo tem acesso neste primeiro momento.
    Sem Supabase configurado: modo demonstração, dados só neste aparelho. */
-const APP_VERSION="1.1.0";
+const APP_VERSION="1.1.1";
 const $=s=>document.querySelector(s);
 const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 let sb=null,user=null,txs=[];
@@ -19,13 +19,16 @@ async function init(){
   if(window.APP_CONFIG.supabaseUrl&&window.supabase) sb=window.supabase.createClient(window.APP_CONFIG.supabaseUrl,window.APP_CONFIG.supabaseAnonKey);
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
   bind(); checkVersion();
-  if(sb){const {data}=await sb.auth.getUser(); if(data.user){user=data.user;await enter();}}
+  if(sb){try{const {data,error}=await sb.auth.getUser();
+    if(data.user){user=data.user;localStorage.setItem("fin-session",JSON.stringify({id:user.id,email:user.email,name:user.user_metadata?.name}));await enter();}
+    else if(error||!navigator.onLine){const saved=localStorage.getItem("fin-session");if(saved){user=JSON.parse(saved);await enter();toast("Sem internet: mostrando seus dados guardados.");}}
+  }catch{const saved=localStorage.getItem("fin-session");if(saved){user=JSON.parse(saved);await enter();}}}
   else {const saved=localStorage.getItem("fin-session"); if(saved){user=JSON.parse(saved);await enter();}}
 }
 function bind(){
   $("#login-form").addEventListener("submit",async e=>{e.preventDefault();try{
     const email=$("#login-email").value.trim(),password=$("#login-password").value;
-    if(sb){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;user=data.user;}
+    if(sb){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;user=data.user;localStorage.setItem("fin-session",JSON.stringify({id:user.id,email:user.email,name:user.user_metadata?.name}));}
     else{const u=Demo.users.find(u=>u.email===email&&u.password===password);if(!u)throw new Error("E-mail ou senha não conferem.");user={id:u.email,email,name:u.name};localStorage.setItem("fin-session",JSON.stringify(user));}
     await enter();}catch(err){showError(err)}});
   $("#signup-form").addEventListener("submit",async e=>{e.preventDefault();try{
@@ -43,7 +46,9 @@ function bind(){
 }
 async function enter(){$("#auth-view").hidden=true;$("#app-view").hidden=false;$("#user-name").textContent="Olá, "+(user.name||user.user_metadata?.name||user.email);await load()}
 async function load(){
-  if(sb){const {data,error}=await sb.from("transactions").select("*").order("date",{ascending:false});if(error)throw error;txs=data;}
+  if(sb){try{const {data,error}=await sb.from("transactions").select("*").order("date",{ascending:false});
+    if(error)throw error;txs=data;localStorage.setItem("fin-txs-cache",JSON.stringify(txs));}
+    catch{txs=JSON.parse(localStorage.getItem("fin-txs-cache")||"[]");}}
   else txs=Demo.load();
   render();
 }

@@ -1,3 +1,6 @@
+## 1.1.1 — 2026-12-23
+- Offline: restaura sessão e lançamentos guardados no aparelho quando sem internet.
+
 ## 1.1.0 — 2026-12-23
 - Etapa 3: PWA instalável, ícones PNG gerados no GitHub, caixa Instalar o aplicativo e offline básico.
 
