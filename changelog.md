@@ -1,3 +1,6 @@
+## 1.1.0 — 2026-12-23
+- Etapa 3: PWA instalável, ícones PNG gerados no GitHub, caixa Instalar o aplicativo e offline básico.
+
 # Histórico de versões
 
 ## 1.0.0 — 2026-12-22

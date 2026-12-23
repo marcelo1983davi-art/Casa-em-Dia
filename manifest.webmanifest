@@ -1,7 +1,6 @@
 {
   "name": "Casa em Dia",
   "short_name": "Casa em Dia",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -30,7 +29,8 @@
     {
       "src": "icons/icon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
