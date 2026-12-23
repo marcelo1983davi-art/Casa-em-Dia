@@ -1,0 +1,45 @@
+{
+  "packageId": "io.github.marcelo1983daviart.casaemdia",
+  "host": "marcelo1983davi-art.github.io",
+  "name": "Casa em Dia",
+  "launcherName": "Casa em Dia",
+  "display": "standalone",
+  "themeColor": "#0B1220",
+  "themeColorDark": "#0B1220",
+  "navigationColor": "#0B1220",
+  "navigationColorDark": "#0B1220",
+  "navigationDividerColor": "#0B1220",
+  "navigationDividerColorDark": "#0B1220",
+  "backgroundColor": "#0B1220",
+  "enableNotifications": false,
+  "startUrl": "/Casa-em-Dia/index.html",
+  "iconUrl": "https://marcelo1983davi-art.github.io/Casa-em-Dia/icons/icon-512.png",
+  "maskableIconUrl": "https://marcelo1983davi-art.github.io/Casa-em-Dia/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersion": "1.1.1",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://marcelo1983davi-art.github.io/Casa-em-Dia/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://marcelo1983davi-art.github.io/Casa-em-Dia/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [
+    {
+      "name": "Casa em Dia (chave propria, APK direto)",
+      "value": "6B:4E:33:1A:EE:CC:87:F0:D2:63:C5:C0:A4:28:7F:E2:32:BE:42:E9:A3:9E:38:42:52:F1:35:D6:E1:8C:98:BD"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": []
+}
