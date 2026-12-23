@@ -1,4 +1,4 @@
-const VERSION="1.1.2";const CACHE="casa-em-dia-v"+VERSION;
+const VERSION="1.1.3";const CACHE="casa-em-dia-v"+VERSION;
 const CORE=["./","./index.html","./privacidade.html","./excluir-conta.html","./css/styles.css","./js/config.js","./js/app.js","./manifest.webmanifest","./version.json","./icons/icon.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/apple-touch-icon.png"];
 const CDN=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled([...CORE,...CDN].map(u=>c.add(u)))).then(()=>self.skipWaiting()))});

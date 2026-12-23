@@ -1,3 +1,6 @@
+## 1.1.3 — 2026-12-23
+- Passagem bíblica Josué 24:15 no lugar da caixa de instalar.
+
 ## 1.1.2 — 2026-12-23
 - Remove a caixa Instalar o aplicativo da tela a pedido do Marcelo.
 
